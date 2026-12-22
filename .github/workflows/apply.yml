@@ -1,0 +1,27 @@
+name: apply
+
+on:
+  push:
+    branches: [main]
+    paths: ["modules/**", "environments/**"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: apply
+  cancel-in-progress: false
+
+jobs:
+  dev:
+    uses: ./.github/workflows/apply-environment.yml
+    with:
+      environment: dev
+
+  # Runs only if dev applied cleanly. The prod environment must have required reviewers.
+  prod:
+    needs: dev
+    uses: ./.github/workflows/apply-environment.yml
+    with:
+      environment: prod

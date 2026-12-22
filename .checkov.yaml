@@ -1,0 +1,13 @@
+# Every skip needs a reason. Anything not listed here fails CI.
+framework: [terraform, github_actions]
+compact: true
+quiet: true
+skip-check:
+  - CKV_AWS_18    # State bucket access is recorded by CloudTrail data events, not S3 access logs.
+  - CKV2_AWS_62   # Nothing consumes events from the state bucket.
+  - CKV_AWS_144   # Single-region platform. State is versioned; replicate it if you add a DR region.
+  - CKV_AWS_158   # Log groups use the default CloudWatch encryption.
+  - CKV_AWS_338   # Retention is set per environment (14 to 90 days) to control cost.
+  - CKV2_AWS_64   # The default key policy delegates to IAM, which is what we want.
+  - CKV_AWS_339   # The check's list of EKS versions lags behind AWS.
+  - CKV2_AWS_19   # False positive: the addresses are attached to NAT gateways.
