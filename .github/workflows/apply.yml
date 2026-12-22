@@ -14,7 +14,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Skipped until the AWS settings from the README exist.
   dev:
+    if: vars.TF_STATE_BUCKET != ''
     uses: ./.github/workflows/apply-environment.yml
     with:
       environment: dev

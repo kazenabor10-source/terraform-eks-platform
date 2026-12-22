@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   detect:
+    # Skipped until the AWS settings from the README exist.
+    if: vars.TF_STATE_BUCKET != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:

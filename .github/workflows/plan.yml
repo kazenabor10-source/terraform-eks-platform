@@ -11,7 +11,8 @@ permissions:
 jobs:
   plan:
     # Forks get no OIDC token, so a fork PR runs ci.yml only.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Also skipped until the AWS settings from the README exist.
+    if: github.event.pull_request.head.repo.full_name == github.repository && vars.TF_STATE_BUCKET != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
